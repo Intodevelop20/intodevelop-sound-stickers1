@@ -8,6 +8,10 @@ const createButton = document.getElementById("createButton");
 let selectedVideo = null;
 let currentVideoURL = null;
 
+let ffmpeg = null;
+let ffmpegLoaded = false;
+let ffmpegLoading = false;
+
 videoInput.addEventListener("change", function () {
     const file = videoInput.files[0];
 
@@ -52,7 +56,89 @@ videoPreview.addEventListener("error", function () {
     console.error("Mensaje:", error?.message);
 });
 
-createButton.addEventListener("click", function () {
-    if (!selectedVideo) return;
-    alert("Video recibido correctamente para diagnóstico.");
+// Convierte archivos descargados en direcciones temporales
+async function toBlobURL(url, mimeType) {
+    const response = await fetch(url);
+
+    if (!response.ok) {
+        throw new Error("No se pudo descargar: " + url);
+    }
+
+    const blob = await response.blob();
+
+    return URL.createObjectURL(
+        new Blob([blob], { type: mimeType })
+    );
+}
+
+// Carga FFmpeg cuando se pulsa el botón
+createButton.addEventListener("click", async function () {
+    if (!selectedVideo || ffmpegLoading) return;
+
+    if (ffmpegLoaded) {
+        alert("¡FFmpeg está cargado correctamente!");
+        return;
+    }
+
+    try {
+        ffmpegLoading = true;
+        createButton.disabled = true;
+        createButton.textContent = "Cargando motor...";
+
+        const FFmpegClass = window.FFmpegWASM?.FFmpeg;
+
+        if (typeof FFmpegClass !== "function") {
+            throw new Error("No se encontró la biblioteca FFmpeg.");
+        }
+
+        ffmpeg = new FFmpegClass();
+
+        ffmpeg.on("log", ({ message }) => {
+            console.log("[FFmpeg]", message);
+        });
+
+        const baseURL =
+            "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd";
+
+        console.log("Descargando núcleo de FFmpeg...");
+
+        const coreURL = await toBlobURL(
+            `${baseURL}/ffmpeg-core.js`,
+            "text/javascript"
+        );
+
+        const wasmURL = await toBlobURL(
+            `${baseURL}/ffmpeg-core.wasm`,
+            "application/wasm"
+        );
+
+        console.log("Iniciando FFmpeg...");
+
+        await ffmpeg.load({
+            coreURL,
+            wasmURL
+        });
+
+        ffmpegLoaded = true;
+
+        console.log("=== INTODEVELOP: FFmpeg LISTO ===");
+
+        alert(
+            "¡FFmpeg se ha cargado correctamente! " +
+            "Todavía falta implementar la conversión."
+        );
+
+    } catch (error) {
+        console.error("ERROR AL CARGAR FFMPEG:", error);
+
+        alert(
+            "No se pudo cargar FFmpeg. " +
+            "Revisa la consola y envíame el error."
+        );
+
+    } finally {
+        ffmpegLoading = false;
+        createButton.disabled = !selectedVideo;
+        createButton.textContent = "Crear sticker";
+    }
 });
