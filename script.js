@@ -34,6 +34,7 @@ videoInput.addEventListener("change", function () {
     console.clear();
 
     console.log("=== DIAGNÓSTICO INTODEVELOP ===");
+    alert("PRUEBA INTODEVELOP V2");
     console.log("Nombre:", file.name);
     console.log("Tipo MIME:", file.type || "No identificado");
     console.log("Tamaño:", (file.size / 1024 / 1024).toFixed(2) + " MB");
