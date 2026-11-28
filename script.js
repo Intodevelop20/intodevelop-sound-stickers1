@@ -100,7 +100,7 @@ createButton.addEventListener("click", async function () {
         });
 
         const baseURL =
-            "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd";
+            "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm";
 
         alert("INICIANDO DESCARGA DEL WORKER");
         const workerURL = new URL(
