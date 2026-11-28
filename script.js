@@ -104,7 +104,7 @@ createButton.addEventListener("click", async function () {
 
         alert("INICIANDO DESCARGA DEL WORKER");
         const workerURL = new URL(
-    "libs/ffmpeg/814.ffmpeg.min.js",
+    "libs/ffmpeg/worker.js",
     window.location.href
 ).href;
         alert("WORKER DESCARGADO CORRECTAMENTE");
