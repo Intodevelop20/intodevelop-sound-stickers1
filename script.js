@@ -102,11 +102,26 @@ createButton.addEventListener("click", async function () {
         const baseURL =
             "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd";
 
+        const workerURL = await toBlobURL(
+    new URL(
+        "libs/ffmpeg/814.ffmpeg.min.js",
+        window.location.href
+    ).href,
+    "text/javascript"
+);
+        
         console.log("Descargando núcleo de FFmpeg...");
         alert("PASO 1: Iniciando descarga del núcleo");
 
-        const coreURL = `${baseURL}/ffmpeg-core.js`;
-const wasmURL = `${baseURL}/ffmpeg-core.wasm`;
+        const coreURL = await toBlobURL(
+    `${baseURL}/ffmpeg-core.js`,
+    "text/javascript"
+);
+
+const wasmURL = await toBlobURL(
+    `${baseURL}/ffmpeg-core.wasm`,
+    "application/wasm"
+);
 
         console.log("Iniciando FFmpeg...");
         alert("PASO 2: Núcleo descargado. Iniciando FFmpeg");
@@ -114,10 +129,10 @@ const wasmURL = `${baseURL}/ffmpeg-core.wasm`;
         console.log("Intentando cargar FFmpeg...");
 
 await ffmpeg.load({
+    classWorkerURL: workerURL,
     coreURL,
     wasmURL
 });
-
 alert("PASO 3: ¡FFmpeg terminó de cargar!");
 
         ffmpegLoaded = true;
