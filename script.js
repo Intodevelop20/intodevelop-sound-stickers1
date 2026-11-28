@@ -118,10 +118,14 @@ createButton.addEventListener("click", async function () {
         console.log("Iniciando FFmpeg...");
         alert("PASO 2: Núcleo descargado. Iniciando FFmpeg");
 
-        await ffmpeg.load({
+        console.log("Intentando cargar FFmpeg...");
+
+await ffmpeg.load({
     coreURL,
     wasmURL
 });
+
+alert("PASO 3: ¡FFmpeg terminó de cargar!");
 
         ffmpegLoaded = true;
 
