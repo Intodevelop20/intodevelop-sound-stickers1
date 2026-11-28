@@ -87,6 +87,7 @@ createButton.addEventListener("click", async function () {
 
         const FFmpegClass = window.FFmpegWASM?.FFmpeg;
         alert("Biblioteca detectada: " + typeof FFmpegClass);
+        alert("LLEGUÉ A LA DESCARGA DEL NÚCLEO");
 
         if (typeof FFmpegClass !== "function") {
             throw new Error("No se encontró la biblioteca FFmpeg.");
