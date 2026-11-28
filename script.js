@@ -136,9 +136,9 @@ createButton.addEventListener("click", async function () {
         console.error("ERROR AL CARGAR FFMPEG:", error);
 
         alert(
-            "No se pudo cargar FFmpeg. " +
-            "Revisa la consola y envíame el error."
-        );
+    "ERROR AL CARGAR FFMPEG:\n\n" +
+    (error?.message || String(error))
+);
 
     } finally {
         ffmpegLoading = false;
