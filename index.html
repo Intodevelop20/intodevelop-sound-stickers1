@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#11111B">
+    <title>Intodevelop Sound Stickers</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="app">
+
+        <header class="header">
+            <div>
+                <h1>INTODEVELOP</h1>
+                <span>SOUND STICKERS</span>
+            </div>
+            <div class="logo">♫</div>
+        </header>
+
+        <section class="welcome">
+            <h2>Crea tus stickers con sonido</h2>
+            <p>
+                Convierte tus momentos favoritos
+                en stickers animados.
+            </p>
+        </section>
+
+        <section class="upload-section">
+            <label for="videoInput" class="upload-box">
+                <div class="upload-icon">＋</div>
+                <h3>Seleccionar video</h3>
+                <p>MP4 · MOV</p>
+            </label>
+
+            <input
+                type="file"
+                id="videoInput"
+                accept="video/mp4,video/quicktime,video/*"
+                hidden
+            >
+        </section>
+
+        <section class="preview-section" id="previewSection" hidden>
+            <h3>Vista previa</h3>
+            <video id="videoPreview" controls playsinline></video>
+            <p id="videoName"></p>
+        </section>
+
+        <section class="audio-card">
+            <div class="audio-icon">♫</div>
+            <div class="audio-info">
+                <h3>Audio original</h3>
+                <p>Conservar el sonido del video</p>
+            </div>
+            <span class="status">ACTIVO</span>
+        </section>
+
+        <button id="createButton" disabled>
+            Crear sticker
+        </button>
+
+        <footer>
+            Una creación de Intodevelop
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,192 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #11111B;
+    color: #FFFFFF;
+    font-family: Arial, sans-serif;
+    padding: 24px 18px;
+}
+
+.app {
+    width: 100%;
+    max-width: 480px;
+    margin: auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0 25px;
+    border-bottom: 1px solid #393348;
+}
+
+.header h1 {
+    font-size: 23px;
+    letter-spacing: 1px;
+}
+
+.header span {
+    color: #B99AFF;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.logo {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: #282237;
+    color: #B99AFF;
+    font-size: 30px;
+}
+
+.welcome {
+    margin: 35px 0 28px;
+}
+
+.welcome h2 {
+    font-size: 27px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    color: #AAA5B8;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.upload-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    border: 2px dashed #66509A;
+    border-radius: 18px;
+    background: #1B1827;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.upload-box:active {
+    background: #302342;
+}
+
+.upload-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #302342;
+    color: #B99AFF;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.upload-box h3 {
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.upload-box p {
+    color: #AAA5B8;
+    font-size: 12px;
+}
+
+.audio-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #282237;
+    padding: 17px;
+    border-radius: 15px;
+    margin-top: 24px;
+}
+
+.audio-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    background: #40305F;
+    color: #B99AFF;
+    border-radius: 12px;
+    font-size: 24px;
+}
+
+.audio-info {
+    flex: 1;
+}
+
+.audio-info h3 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.audio-info p {
+    color: #AAA5B8;
+    font-size: 11px;
+}
+
+.status {
+    color: #B99AFF;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+#createButton {
+    width: 100%;
+    padding: 17px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 13px;
+    background: #7954D8;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+#createButton:disabled {
+    opacity: 0.45;
+}
+
+.preview-section {
+    margin-top: 25px;
+}
+
+.preview-section h3 {
+    margin-bottom: 12px;
+}
+
+.preview-section video {
+    width: 100%;
+    max-height: 350px;
+    background: #000;
+    border-radius: 14px;
+}
+
+#videoName {
+    color: #AAA5B8;
+    font-size: 12px;
+    margin-top: 8px;
+    overflow-wrap: anywhere;
+}
+
+footer {
+    color: #777184;
+    text-align: center;
+    font-size: 11px;
+    margin-top: 35px;
+}
