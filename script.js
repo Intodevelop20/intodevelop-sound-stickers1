@@ -112,8 +112,15 @@ createButton.addEventListener("click", async function () {
         console.log("Descargando núcleo de FFmpeg...");
         alert("PASO 1: Iniciando descarga del núcleo");
 
-        const coreURL = `${baseURL}/ffmpeg-core.js`;
-const wasmURL = `${baseURL}/ffmpeg-core.wasm`;
+        const coreURL = await toBlobURL(
+    `${baseURL}/ffmpeg-core.js`,
+    "text/javascript"
+);
+
+const wasmURL = await toBlobURL(
+    `${baseURL}/ffmpeg-core.wasm`,
+    "application/wasm"
+);
 
         console.log("Iniciando FFmpeg...");
         alert("PASO 2: Núcleo descargado. Iniciando FFmpeg");
