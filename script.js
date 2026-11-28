@@ -1,4 +1,5 @@
 
+
 const videoInput = document.getElementById("videoInput");
 const videoPreview = document.getElementById("videoPreview");
 const previewSection = document.getElementById("previewSection");
