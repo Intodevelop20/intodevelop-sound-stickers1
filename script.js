@@ -102,6 +102,7 @@ createButton.addEventListener("click", async function () {
         const baseURL =
             "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd";
 
+        alert("INICIANDO DESCARGA DEL WORKER");
         const workerURL = await toBlobURL(
     new URL(
         "libs/ffmpeg/814.ffmpeg.min.js",
@@ -109,6 +110,7 @@ createButton.addEventListener("click", async function () {
     ).href,
     "text/javascript"
 );
+        alert("WORKER DESCARGADO CORRECTAMENTE");
         
         console.log("Descargando núcleo de FFmpeg...");
         alert("PASO 1: Iniciando descarga del núcleo");
