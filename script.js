@@ -116,10 +116,6 @@ createButton.addEventListener("click", async function () {
         console.log("Iniciando FFmpeg...");
 
         await ffmpeg.load({
-    classWorkerURL: new URL(
-        "libs/ffmpeg/814.ffmpeg.min.js",
-        window.location.href
-    ).href,
     coreURL,
     wasmURL
 });
