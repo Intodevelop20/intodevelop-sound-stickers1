@@ -102,6 +102,7 @@ createButton.addEventListener("click", async function () {
             "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd";
 
         console.log("Descargando núcleo de FFmpeg...");
+        alert("PASO 1: Iniciando descarga del núcleo");
 
         const coreURL = await toBlobURL(
             `${baseURL}/ffmpeg-core.js`,
@@ -114,6 +115,7 @@ createButton.addEventListener("click", async function () {
         );
 
         console.log("Iniciando FFmpeg...");
+        alert("PASO 2: Núcleo descargado. Iniciando FFmpeg");
 
         await ffmpeg.load({
     coreURL,
