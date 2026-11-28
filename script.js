@@ -1,5 +1,3 @@
-
-
 const videoInput = document.getElementById("videoInput");
 const videoPreview = document.getElementById("videoPreview");
 const previewSection = document.getElementById("previewSection");
@@ -88,6 +86,7 @@ createButton.addEventListener("click", async function () {
         createButton.textContent = "Cargando motor...";
 
         const FFmpegClass = window.FFmpegWASM?.FFmpeg;
+        alert("Biblioteca detectada: " + typeof FFmpegClass);
 
         if (typeof FFmpegClass !== "function") {
             throw new Error("No se encontró la biblioteca FFmpeg.");
